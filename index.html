@@ -1,0 +1,51 @@
+<!-- Jakub Kołacz 337772 -->
+
+<!-- WAŻNE! (uruchamianie):
+kliknąć w prawym dolnym rogu "Go Live" (Live Server Extension) -->
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="style_JK.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="script_wrap_patch.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.freedraw/2.0.1/leaflet-freedraw.web.js"></script>
+    <script type="module" src="script_JK.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geoportal JK</title>
+</head>
+<body>
+    <hr>
+    <header>
+        <h1>Geoportal JK</h1>
+    </header>
+    <hr>
+    <div id="map"></div>
+    <hr>
+    <nav>
+        &nbsp;
+        <input type="button" id="move" value="&#128433;">&nbsp; |&nbsp;
+        <input type="button" id="draw" value="&#128394;">
+        <input type="button" id="delete" value="&#128465;">
+        <input type="button" id="czy_usunac" value="&#128369;">&nbsp; |&nbsp;
+        <input type="button" id="info" value="&#128712;">
+        <input type="button" id="run" value="&#128736;">&nbsp; |&nbsp;
+    </nav>
+    <div id="opis">
+        <b>Przycisk "wyznacz" koloruje budynki, które będą miały utrudniony dostęp.</b> Przyciski od lewej:<br>przesuwaj mapę  |  rysuj na mapie &semi; usuń wybrany kształt &semi; usuń wszystko  |  oznaczenia &semi; wyznacz
+    </div>
+    <div id="wynik">
+        &nbsp;
+    </div>
+    <div id="czy_na_pewno_usunac">
+        <b>Czy na pewno chcesz usunąć wszystkie narysowane kształty?</b><br>
+        <input type="button" id="clear" value="TAK">&nbsp;&nbsp;
+        <input type="button" id="cancel" value="Anuluj">
+    </div>
+    <footer>
+        <b>Autor:</b> Jakub Kołacz 337772
+    </footer>
+</body>
+</html>

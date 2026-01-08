@@ -1,0 +1,42 @@
+const drawn_items = L.featureGroup().addTo(map);
+
+let delete_mode = false;
+
+function add_poly(latLngs) {
+    let coords = latLngs;
+    if (Array.isArray(coords) && coords.length && Array.isArray(coords[0]) && coords[0][0] && coords[0][0].lat !== undefined) {
+        coords = coords[0];
+    }
+    try {
+        const poly = L.polygon(coords).addTo(drawn_items);
+        poly.on('click', function(e) {
+            if (e && e.originalEvent && e.originalEvent.stopPropagation) e.originalEvent.stopPropagation();
+            if (e && e.originalEvent && e.originalEvent.preventDefault) e.originalEvent.preventDefault();
+            if (!delete_mode) {
+                return;
+            }
+            if (drawn_items.hasLayer(this)) {
+                drawn_items.removeLayer(this);
+                return;
+            }
+            if (this._leaflet_id && drawn_items.getLayer && drawn_items.getLayer(this._leaflet_id)) {
+                drawn_items.removeLayer(this._leaflet_id);
+                return;
+            }
+            if (typeof this.remove === 'function') {
+                this.remove();
+                return;
+            }
+            console.log("Nie udało się usunąć.");
+        });
+        return poly;
+    } catch (err) {
+        console.log("Błąd przy add_poly:", latLngs);
+        return null;
+    }
+}
+
+if (event.eventType === 'create') {
+        add_poly(event.latLngs);
+    }
+    console.log(drawn_items.getLayers().map(l => l._leaflet_id));

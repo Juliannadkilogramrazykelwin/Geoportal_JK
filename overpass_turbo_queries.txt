@@ -1,0 +1,23 @@
+52 13 40.34	21 00 05.28
+52 13 48.22	21 00 42.89
+52 13 23.36	21 00 57.58
+52 13 21.04	21 00 47.35
+52 13 22.76	21 00 16.76
+
+
+
+[out:json][timeout:25];
+
+nwr["building"]["building"!="roof"]["building"!="transportation"](poly:"52.227872 21.001467 52.230061 21.011914 52.223156 21.015994 52.222511 21.013153 52.222989 21.004656");
+
+out geom;
+
+
+
+[out:json][timeout:25];
+
+way["highway"~"^(residential|primary|secondary|tertiary|unclassified|service|living_street)$"]
+   (poly:"52.227872 21.001467 52.230061 21.011914 52.223156 21.015994 52.222511 21.013153 52.222989 21.004656");
+
+out geom;
+
